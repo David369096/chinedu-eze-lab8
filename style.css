@@ -1,0 +1,305 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Header Styling */
+.top-bar {
+    background-color: #f4f4f4;
+    padding: 10px 40px;
+    font-style: italic;
+    font-size: 14px;
+    color: #666;
+}
+
+.main-nav {
+    display: flex;
+    height: 100px;
+}
+
+.logo-container {
+    background-color: #FFC20E; /* KB Home Yellow */
+    width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    width: 80%;
+}
+
+.nav-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tagline {
+    padding: 10px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.nav-links {
+    background-color: #001501; /* Dark Green/Black */
+    display: flex;
+    list-style: none;
+    padding: 15px 20px;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-right: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.search-icon {
+    margin-left: auto;
+    color: white;
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), 
+                url('1350882.jpg.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.hero-text p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.cta-button {
+    background-color: #FFC20E;
+    border: none;
+    padding: 15px 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+footer {
+    padding: 15px 40px;
+    background-color: #f4f4f4;
+    font-size: 12px;
+    color: #888;
+}
+/* New styles for image and text arrangement */
+.image-text-block {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+    align-items: center;
+    gap: 30px; /* Space between image and text */
+    margin-bottom: 50px; /* Space between these blocks */
+    background-color: #fcfcfc;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.image-text-block.reverse {
+    flex-direction: row-reverse; /* Reverses order for alternate sections */
+}
+
+.image-text-block img {
+    max-width: 45%; /* Image takes up almost half the width */
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.image-text-block .text-content {
+    flex: 1; /* Text content takes up remaining space */
+    min-width: 300px; /* Ensures text block doesn't get too narrow */
+}
+
+.image-text-block .text-content h3 {
+    color: #001501;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #FFC20E;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.image-text-block .text-content p {
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Ensure info-grid also looks good */
+.info-grid {
+    margin-top: 50px; /* Add more space below image-text blocks */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .image-text-block {
+        flex-direction: column; /* Stack images and text vertically on small screens */
+    }
+    .image-text-block img {
+        max-width: 100%; /* Image takes full width */
+    }
+    .image-text-block.reverse {
+        flex-direction: column; /* Maintain stacking even if reversed */
+    }
+}
+/* Portfolio Grid Styling */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.portfolio-item {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.portfolio-image-container {
+    overflow: hidden;
+    height: 250px;
+}
+
+.portfolio-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover .portfolio-image-container img {
+    transform: scale(1.1); /* Zoom effect on hover */
+}
+
+.portfolio-details {
+    padding: 20px;
+}
+
+.portfolio-details h3 {
+    color: #001501;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.spec-tag {
+    display: inline-block;
+    background: #FFC20E;
+    color: #000;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+/* Back to Top Button Styling */
+#backToTop {
+    display: none; /* Hidden by default */
+    position: fixed; 
+    bottom: 20px; 
+    right: 30px; 
+    z-index: 99; 
+    border: none; 
+    outline: none; 
+    background-color: #FFC20E; /* KB Yellow */
+    color: #000; 
+    cursor: pointer; 
+    padding: 15px; 
+    border-radius: 50%; 
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+#backToTop:hover {
+    background-color: #001501; /* Dark Green */
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Smooth transition for header shadow */
+.main-nav {
+    transition: box-shadow 0.3s ease;
+}
+/* Contact Page Specifics */
+.contact-container {
+    display: flex;
+    gap: 50px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.contact-info-card {
+    flex: 1;
+    min-width: 300px;
+    background: #001501; /* Matching the nav bar */
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 10px solid #FFC20E;
+}
+
+.contact-info-card h3 {
+    margin-bottom: 20px;
+    color: #FFC20E;
+}
+
+.contact-info-card p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.contact-info-card hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #333;
+}
+
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.contact-form h3 {
+    margin-bottom: 20px;
+}
